@@ -1,0 +1,42 @@
+{
+  "V1": {
+    "duration": 7.248,
+    "text": "Every evening, our courts are booked in a WhatsApp group. Two people claim the same slot, and half the bookings never show up."
+  },
+  "V2": {
+    "duration": 5.713,
+    "text": "Slotwise replaces the group chat with one booking system for courts, lab gear and rooms."
+  },
+  "V3": {
+    "duration": 7.257,
+    "text": "Students book. Caretakers and lab staff manage it. One public link shows what's free right now, no login needed."
+  },
+  "V4": {
+    "duration": 6.362,
+    "text": "Pick a court, pick a time, and it's booked in two taps. The ticket shows the check-in window right away."
+  },
+  "V5": {
+    "duration": 7.823,
+    "text": "Two students tap the same slot at the same moment. Only one gets it. The other is told instantly and joins the waitlist in one tap."
+  },
+  "V6": {
+    "duration": 4.902,
+    "text": "We fired fifty bookings at the live server at once. Exactly one succeeded."
+  },
+  "V7": {
+    "duration": 9.127,
+    "text": "Check in with your code. If you don't within fifteen minutes, the slot is released and offered to the next person on the waitlist, and repeated no-shows earn strikes."
+  },
+  "V8": {
+    "duration": 9.056,
+    "text": "Staff add walk-ins from the paper register, admins block a court for maintenance, affected students are told with no strike, and every override is logged."
+  },
+  "V9": {
+    "duration": 8.757,
+    "text": "Every booking claims its slot inside one database transaction guarded by a unique index, so a double booking is impossible, not just unlikely."
+  },
+  "V10": {
+    "duration": 4.984,
+    "text": "Slotwise. The campus booking that finally works. Try it at the link below."
+  }
+}

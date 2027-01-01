@@ -18,6 +18,10 @@ services:
         generateValue: true
       - key: ALLOWED_EMAIL_DOMAINS
         value: campus.test
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
       - key: MONGODB_URI
         sync: false
       - key: FRONTEND_ORIGINS

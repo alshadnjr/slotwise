@@ -19,6 +19,7 @@ export default function VerifyEmail({ email }: { email: string }) {
     <form onSubmit={submit} className="space-y-3 bg-sun px-5 py-4 text-void md:rounded-card">
       <p className="font-semibold">
         Enter the 6 digits we sent to <span className="break-all">{email}</span> to start booking.
+        Look in spam too.
         <Info label="the email code" more="many-accounts">
           Booking limits count per account. The code makes sure that one person has one account.
         </Info>

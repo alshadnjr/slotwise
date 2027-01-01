@@ -1,0 +1,196 @@
+{
+  "V1": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V1_0.png",
+      "start": 0,
+      "end": 4.813,
+      "lines": [
+        "Every evening, our courts are booked in a",
+        "WhatsApp group. Two people claim the same"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V1_1.png",
+      "start": 4.813,
+      "end": 7.248,
+      "lines": [
+        "slot, and half the bookings never show up."
+      ]
+    }
+  ],
+  "V2": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V2_0.png",
+      "start": 0,
+      "end": 5.319,
+      "lines": [
+        "Slotwise replaces the group chat with one",
+        "booking system for courts, lab gear and"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V2_1.png",
+      "start": 5.319,
+      "end": 5.713,
+      "lines": [
+        "rooms."
+      ]
+    }
+  ],
+  "V3": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V3_0.png",
+      "start": 0,
+      "end": 5.165,
+      "lines": [
+        "Students book. Caretakers and lab staff",
+        "manage it. One public link shows what's"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V3_1.png",
+      "start": 5.165,
+      "end": 7.257,
+      "lines": [
+        "free right now, no login needed."
+      ]
+    }
+  ],
+  "V4": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V4_0.png",
+      "start": 0,
+      "end": 5.25,
+      "lines": [
+        "Pick a court, pick a time, and it's booked",
+        "in two taps. The ticket shows the check-in"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V4_1.png",
+      "start": 5.25,
+      "end": 6.362,
+      "lines": [
+        "window right away."
+      ]
+    }
+  ],
+  "V5": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V5_0.png",
+      "start": 0,
+      "end": 4.874,
+      "lines": [
+        "Two students tap the same slot at the same",
+        "moment. Only one gets it. The other is"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V5_1.png",
+      "start": 4.874,
+      "end": 7.823,
+      "lines": [
+        "told instantly and joins the waitlist in",
+        "one tap."
+      ]
+    }
+  ],
+  "V6": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V6_0.png",
+      "start": 0,
+      "end": 4.902,
+      "lines": [
+        "We fired fifty bookings at the live server",
+        "at once. Exactly one succeeded."
+      ]
+    }
+  ],
+  "V7": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V7_0.png",
+      "start": 0,
+      "end": 4.063,
+      "lines": [
+        "Check in with your code. If you don't",
+        "within fifteen minutes, the slot is"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V7_1.png",
+      "start": 4.063,
+      "end": 8.682,
+      "lines": [
+        "released and offered to the next person on",
+        "the waitlist, and repeated no-shows earn"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V7_2.png",
+      "start": 8.682,
+      "end": 9.127,
+      "lines": [
+        "strikes."
+      ]
+    }
+  ],
+  "V8": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V8_0.png",
+      "start": 0,
+      "end": 4.051,
+      "lines": [
+        "Staff add walk-ins from the paper",
+        "register, admins block a court for"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V8_1.png",
+      "start": 4.051,
+      "end": 8.639,
+      "lines": [
+        "maintenance, affected students are told",
+        "with no strike, and every override is"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V8_2.png",
+      "start": 8.639,
+      "end": 9.056,
+      "lines": [
+        "logged."
+      ]
+    }
+  ],
+  "V9": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V9_0.png",
+      "start": 0,
+      "end": 5.031,
+      "lines": [
+        "Every booking claims its slot inside one",
+        "database transaction guarded by a unique"
+      ]
+    },
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V9_1.png",
+      "start": 5.031,
+      "end": 8.757,
+      "lines": [
+        "index, so a double booking is impossible,",
+        "not just unlikely."
+      ]
+    }
+  ],
+  "V10": [
+    {
+      "png": "/Users/alshadh/slotwise-new/video/edit/assets/captions/V10_0.png",
+      "start": 0,
+      "end": 4.984,
+      "lines": [
+        "Slotwise. The campus booking that finally",
+        "works. Try it at the link below."
+      ]
+    }
+  ]
+}

@@ -22,16 +22,21 @@ export function newEmailCode(now: Date): { code: string; emailCode: EmailCode } 
   };
 }
 
-/** A mail server that is down must not undo the sign-up: the person can ask for a new code. */
-export async function mailEmailCode(to: string, code: string, send = sendMail): Promise<void> {
+/**
+ * When the mail service refuses or is down, nobody could ever enter the code. Then this account is
+ * let in without one: for a while a fake address can pass, but no real student is locked out.
+ */
+export async function mailEmailCode(user: UserDoc, code: string, send = sendMail): Promise<void> {
   try {
     await send({
-      to,
+      to: user.email,
       subject: `${code} is your Slotwise code`,
       text: `Enter ${code} in Slotwise within ${policy.emailCodeMinutes} minutes to start booking. If you did not sign up, ignore this email.`,
     });
   } catch (error) {
-    logger.error({ err: error }, 'could not send an email code');
+    logger.error({ err: error, userId: user.id as string }, 'no email code sent, account let in');
+    await User.updateOne({ _id: user._id, 'emailCode.hash': hash(code) }, { emailCode: null });
+    user.emailCode = null;
   }
 }
 
@@ -71,7 +76,7 @@ export async function resendEmailCode(userId: Types.ObjectId, now: Date): Promis
     { emailCode },
   );
   if (user) {
-    void mailEmailCode(user.email, code);
+    await mailEmailCode(user, code);
     return;
   }
   const current = await User.findById(userId);

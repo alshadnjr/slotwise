@@ -27,6 +27,18 @@ test('books a slot end to end', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Badminton Court 1' })).toBeVisible();
 });
 
+test('late in the evening the lists and the timetable show tomorrow', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-05T17:45:00Z')); // 11:15 PM on campus
+  await page.goto('/app');
+  await expect(page.getByText(/^[1-9]\d* free tomorrow$/).first()).toBeVisible();
+  await expect(page.getByText(/free today/)).toHaveCount(0);
+  await page.goto('/r/r1');
+  const days = page.getByRole('group', { name: 'Day' }).getByRole('button');
+  await expect(days.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await days.nth(0).click();
+  await expect(days.nth(0)).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('lost race offers the waitlist, and the offer can be taken', async ({ page }) => {
   await signIn(page, 'Student');
   await openTomorrow(page, '8:00 PM');
@@ -173,6 +185,7 @@ test('landing shows everything with reduced motion', async ({ page }) => {
     'How it works',
     'Check in with a code',
     'Badminton Court 1',
+    'Dhanya, SKCET',
     'Your slot is waiting.',
   ]) {
     const item = page.getByText(text, { exact: true }).first();

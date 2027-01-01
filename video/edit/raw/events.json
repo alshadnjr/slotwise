@@ -1,0 +1,158 @@
+{
+  "C1": [
+    {
+      "t": 0,
+      "type": "section",
+      "label": "Hero",
+      "x": null,
+      "y": null
+    },
+    {
+      "t": 40.99,
+      "type": "end",
+      "label": "C1 done",
+      "x": null,
+      "y": null
+    }
+  ],
+  "C1b": [
+    {
+      "t": 0,
+      "type": "section",
+      "label": "Public live timetable",
+      "x": null,
+      "y": null
+    },
+    {
+      "t": 6.462,
+      "type": "end",
+      "label": "C1b done",
+      "x": null,
+      "y": null
+    }
+  ],
+  "C2": [
+    {
+      "t": 0.764,
+      "type": "tap",
+      "label": "Student demo chip",
+      "x": 70,
+      "y": 437
+    },
+    {
+      "t": 2.28,
+      "type": "tap",
+      "label": "Sign in",
+      "x": 195,
+      "y": 655
+    },
+    {
+      "t": 7.467,
+      "type": "tap",
+      "label": "Badminton Court 1",
+      "x": 195,
+      "y": 565
+    },
+    {
+      "t": 10.046,
+      "type": "tap",
+      "label": "Select Sat Jan 2",
+      "x": 148,
+      "y": 807
+    },
+    {
+      "t": 12.396,
+      "type": "tap",
+      "label": "Pick slot 9:00 AM Free",
+      "x": 195,
+      "y": 740
+    },
+    {
+      "t": 14.077,
+      "type": "tap",
+      "label": "Confirm Book",
+      "x": 195,
+      "y": 788
+    },
+    {
+      "t": 20.536,
+      "type": "end",
+      "label": "C2 done",
+      "x": null,
+      "y": null
+    }
+  ],
+  "C3": [
+    {
+      "t": 2.472,
+      "type": "race_tap",
+      "label": "Simultaneous Book tap",
+      "x": 195,
+      "y": 788,
+      "s2x": 195,
+      "s2y": 788
+    },
+    {
+      "t": 7.514,
+      "type": "end",
+      "label": "C3 done",
+      "x": null,
+      "y": null
+    }
+  ],
+  "C4": [
+    {
+      "t": 0,
+      "type": "section",
+      "label": "My bookings ticket",
+      "x": null,
+      "y": null
+    },
+    {
+      "t": 8.706,
+      "type": "end",
+      "label": "C4 done",
+      "x": null,
+      "y": null
+    }
+  ],
+  "C5": [
+    {
+      "t": 3.81,
+      "type": "tap",
+      "label": "Add walk-in",
+      "x": 684,
+      "y": 886
+    },
+    {
+      "t": 11.087,
+      "type": "end",
+      "label": "C5 done",
+      "x": null,
+      "y": null
+    }
+  ],
+  "C6": [
+    {
+      "t": 4.499,
+      "type": "tap",
+      "label": "Check what it affects",
+      "x": 1225,
+      "y": 640
+    },
+    {
+      "t": 7.049,
+      "type": "tap",
+      "label": "Confirm block",
+      "x": 533,
+      "y": 757
+    },
+    {
+      "t": 13.043,
+      "type": "end",
+      "label": "C6 admin done",
+      "x": null,
+      "y": null
+    }
+  ]
+}

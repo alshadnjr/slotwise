@@ -33,7 +33,7 @@ export async function register({ name, email, password }: RegisterInput) {
     if (!config.verifyEmail) return session(await User.create({ name, email, passwordHash }));
     const { code, emailCode } = newEmailCode(new Date());
     const user = await User.create({ name, email, passwordHash, emailCode });
-    void mailEmailCode(email, code); // Not awaited: a slow mail server must not slow down sign-up.
+    await mailEmailCode(user, code);
     return session(user);
   } catch (error) {
     if (!isDuplicateKey(error)) throw error;

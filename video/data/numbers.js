@@ -1,0 +1,2 @@
+// Built from race.json, tests.json and lighthouse.json
+window.NUMBERS={"race":{"requests":50,"booked":1,"refused":49,"server":"https://slotwise-acma.onrender.com","ran":"2027-01-01","raw":["","Waking https://slotwise-acma.onrender.com/api/v1 ...","50 parallel bookings for Badminton Court 1, 2027-01-03T00:30:00.000Z","  201 CREATED: 1","  409 SLOT_TAKEN: 49","Done in 15611 ms.","PASS: exactly one winner."]},"stats":[[90,"backend tests passed","--volt"],[100,"Lighthouse accessibility","--aqua"],[95,"Lighthouse performance","--sun"]]}

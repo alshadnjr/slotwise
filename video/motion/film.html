@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:D;src:url(assets/bricolage-grotesque.woff2)}@font-face{font-family:S;src:url(assets/ibm-plex-sans.woff2)}@font-face{font-family:M;src:url(assets/ibm-plex-mono.woff2)}
+:root{--void:#0d0618;--night:#1a0f33;--electric:#6c2bff;--pulse:#ff3d8b;--volt:#c6ff3d;--aqua:#00d9c0;--sun:#ffc83d;--coral:#ff5a4e;--haze:#e9e3f5;--grey:#4a4556}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+#stage{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:S}#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.a{position:absolute}.d{font-family:D;letter-spacing:-.035em;line-height:.98;white-space:nowrap}.m{font-family:M;white-space:nowrap}.s{font-family:S;white-space:nowrap}
+.mask{display:inline-block;overflow:hidden;padding:.06em .03em .2em;margin:-.06em -.03em -.2em;vertical-align:top}.mask>span{display:inline-block}
+.tile{position:absolute;border-radius:18px;display:grid;place-items:center;color:var(--void)}.free{background:var(--volt)}.mine{background:var(--aqua)}
+.booked{background:repeating-linear-gradient(135deg,#6c2bff 0 12px,#8450ff 12px 20px)}
+svg{display:block}.bub{position:absolute;padding:26px 40px;border-radius:38px;font:600 50px S;white-space:nowrap}
+</style><div id="stage"><div id="cam"></div></div>
+<script src="assets/gsap.min.js"></script><script src="assets/icons.js"></script><script src="../data/numbers.js"></script><script src="clips.js"></script>

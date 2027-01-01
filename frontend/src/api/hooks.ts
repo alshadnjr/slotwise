@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { api, getToken } from './client';
 import * as s from './schemas';
 import { useAuth } from '../lib/auth';
+import { dateKey, dayOver } from '../lib/time';
 
 export const none = z.undefined();
 export const one = {
@@ -24,7 +25,8 @@ export const useResource = (id: string) =>
     select: (d) => d.resource,
   });
 
-const availability = (id: string, date: string) => ({
+const availability = (id: string, date: string, enabled = true) => ({
+  enabled,
   queryKey: ['availability', id, date, Boolean(getToken())],
   queryFn: () =>
     api(
@@ -36,6 +38,19 @@ const availability = (id: string, date: string) => ({
 export const useAvailability = (id: string, date: string) => useQuery(availability(id, date));
 export const useAvailabilities = (ids: string[], date: string) =>
   useQueries({ queries: ids.map((id) => availability(id, date)) });
+
+/** The free slots of each place today, or of tomorrow once the last slot of today has started. */
+export function useFreeSlots(ids: string[]) {
+  const today = useAvailabilities(ids, dateKey());
+  const over = today.map((q) => Boolean(q.data && dayOver(q.data.slots)));
+  const tomorrow = useQueries({
+    queries: ids.map((id, i) => availability(id, dateKey(Date.now(), 1), over[i])),
+  });
+  return ids.map((_, i) => ({
+    day: over[i] ? 'tomorrow' : 'today',
+    free: (over[i] ? tomorrow : today)[i]?.data?.slots.filter((x) => x.status === 'free'),
+  }));
+}
 
 export const useMyBookings = (when: 'upcoming' | 'past') =>
   useQuery({

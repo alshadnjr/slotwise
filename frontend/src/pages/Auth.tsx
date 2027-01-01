@@ -138,7 +138,8 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               Use your campus email.
               <Info label="the campus email" more="many-accounts">
                 Booking limits count per account, so each account has to be one real person from
-                this campus. In this demo, campus addresses end in @campus.test.
+                this campus. We may send a code to the address to check that it is yours. The demo
+                accounts on the sign-in page need no code.
               </Info>
             </p>
           )}

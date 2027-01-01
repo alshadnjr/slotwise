@@ -88,14 +88,16 @@ the last second: either the check-in or the no-show happens, never both.
 The sweep reads the current state and not events. An offer that was missed because of a crash is
 made by the next run.
 
-Email is sent at most once. If the mail server is down, that email is lost, but the notification is
+Email is sent at most once. If the mail service is down, that email is lost, but the notification is
 still in the app.
 
 ## Abuse and security
 
 - Registration needs a campus domain, and refuses `name+1@` addresses, which share one mailbox. With
   `VERIFY_EMAIL=true` a new account must also enter a 6-digit code from its mailbox before it can book. The
-  code is stored as a hash, lasts 15 minutes and allows five tries.
+  code is stored as a hash, lasts 15 minutes and allows five tries. Sample domains such as `campus.test` are
+  then refused at sign-up, and the seeded demo logins keep working. If the mail service fails, the account is
+  let in and the log says so: a fake account for an hour costs less than a campus that cannot sign up.
 - Login answers the same for a wrong password and an unknown email.
 - Limits in 15 minutes: 10 failed logins per account, 50 failed logins and 20 new accounts per IP. And 60
   writes per minute per user. Successful logins do not count, because a hostel shares one address. The limit

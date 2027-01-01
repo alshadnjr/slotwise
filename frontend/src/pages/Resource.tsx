@@ -10,7 +10,7 @@ import SlotGrid from '../components/SlotGrid';
 import { Button, Empty, Problem, Skeleton, useMedia } from '../components/ui';
 import { iconFor, kinds } from '../lib/kinds';
 import { photoFor } from '../lib/photos';
-import { campusInstant, dateKey, dayLabel } from '../lib/time';
+import { campusInstant, dateKey, dayLabel, dayOver } from '../lib/time';
 import { duration, outExpo, spring } from '../styles/motion';
 
 export default function ResourcePage() {
@@ -18,7 +18,10 @@ export default function ResourcePage() {
   const navigate = useNavigate();
   const resource = useResource(id);
   const days = Array.from({ length: 7 }, (_, i) => dateKey(Date.now(), i));
-  const [[index, direction], setDay] = useState<[number, number]>([0, 0]);
+  const [chosen, setDay] = useState<[number, number] | null>(null);
+  const today = useAvailability(id, days[0]!);
+  // Late in the evening today has nothing left, so open on tomorrow until the person picks a day.
+  const [index, direction] = chosen ?? [today.data && dayOver(today.data.slots) ? 1 : 0, 0];
   const [picked, setPicked] = useState<Slot | null>(null);
   const [lost, setLost] = useState<string | null>(null);
   const touch = useMedia('(pointer: coarse)');

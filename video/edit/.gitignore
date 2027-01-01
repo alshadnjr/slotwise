@@ -1,0 +1,8 @@
+node_modules/
+framed/
+raw/*.webm
+music/*.wav
+voice/*.wav
+stills/raw_check/
+stills/final/
+package-lock.json

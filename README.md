@@ -76,6 +76,40 @@ truth.
 | Lab staff | Protect equipment time and close a bench for repairs |
 
 The full workflow and the limits of our solution are in [docs/PROJECT.md](docs/PROJECT.md).
+**Every judging question is answered** in [section 7](docs/PROJECT.md#7-answers-to-the-judging-questions).
+
+## What people at other colleges say
+
+These are reactions to Slotwise from people at other colleges, in their own words. They have not used it on their
+own campus yet.
+
+> "This is a really useful solution, i have always wanted to do this myself but just wasn't able to. I would definitely use this over calls and whatsapp anyday. Great idea and well executed. Waiting for this to be in my campus"
+>
+> **Krishna, MSAP**
+
+<!-- -->
+
+> "Wow, if only our college had something like this."
+>
+> **Dhanya, SKCET**
+
+<!-- -->
+
+> "This would be very useful not only in my college, but in the whole town. I would much rather book through such a service than have to deal with so many calls and messages"
+>
+> **Shivashylee, Krishna University**
+
+<!-- -->
+
+> "I love the idea of such a booking service, would have prevented so many petty fights from taking place."
+>
+> **Roger Prakas, KPR**
+
+<!-- -->
+
+> "We have the hall booking system in our portal. but we seriously need the sports arena booking system in our college, it is getting too crowded and out of control nowadays. Especially with the freshers."
+>
+> **SRM**
 
 ## How it works
 
@@ -245,7 +279,7 @@ Disclosed as the rules require. We set the requirements and the design direction
 **Perfectionists**, Jain University
 
 - **Adhitya Sreenivas S**, Team Leader, backend: [@AdhityaSreenivas](https://github.com/AdhityaSreenivas)
-- **Alshadh S**, frontend,backend structure: [@alshadnjr](https://github.com/alshadnjr)
+- **Alshadh S**, frontend, backend structure: [@alshadnjr](https://github.com/alshadnjr)
 
 Built for Dev Duel, Elan & nVision 2027, IIT Hyderabad.
 

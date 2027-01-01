@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Quotes from '../components/Quotes';
 import { buttonClass, Title } from '../components/ui';
 import { caseCount, REPO } from '../lib/edgeCases';
 
@@ -105,6 +106,11 @@ export default function About() {
         </ul>
       </section>
 
+      <section className="mt-14">
+        <h2 className="mb-5 text-4xl">What people at other colleges say</h2>
+        <Quotes />
+      </section>
+
       <section className="mt-14 rounded-[28px] bg-void p-7 text-white md:p-12">
         <h2 className="mb-4 text-4xl">The hard part is the exceptions</h2>
         <p className="mb-6 max-w-2xl text-xl">
@@ -143,8 +149,8 @@ export default function About() {
         <p className="max-w-3xl">
           Team Perfectionists, for Dev Duel at Elan and nVision 2027, IIT Hyderabad. Adhitya
           Sreenivas S built the backend and Alshadh S the frontend, with Claude Code, Google
-          Antigravity and OpenCode as AI tools. All people and bookings on this site are made up,
-          and the photos are stock pictures, not the real venues.
+          Antigravity and OpenCode as AI tools. Apart from the quotes above, all people and bookings
+          on this site are made up, and the photos are stock pictures, not the real venues.
         </p>
       </section>
     </>

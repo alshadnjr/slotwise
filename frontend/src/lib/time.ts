@@ -12,6 +12,9 @@ export const dayLabel = (iso: string | number | Date) => day.format(new Date(iso
 /** YYYY-MM-DD in campus time, optionally some days ahead. */
 export const dateKey = (at: number = Date.now(), plusDays = 0) =>
   new Date(at + IST_MS + plusDays * DAY_MS).toISOString().slice(0, 10);
+/** No slot is left to start, so late in the evening the next day is the useful one. */
+export const dayOver = (slots: { start: string }[], now = Date.now()) =>
+  slots.every((x) => Date.parse(x.start) <= now);
 export const campusInstant = (date: string, clockTime: string) =>
   new Date(`${date}T${clockTime}:00+05:30`);
 export const countdown = (ms: number) => {

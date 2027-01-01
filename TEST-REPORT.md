@@ -1,5 +1,9 @@
 # Slotwise Backend Test Report
 
+> **This report covers an earlier version**, commit `90210ec`, tested on the morning of 1 January 2027. Bug 1
+> (login limit) and Bug 2 (`npm ci`) were fixed afterwards, see [REPORT.md](REPORT.md). The newest automated
+> results are under [Actions](https://github.com/AdhityaSreenivas/slotwise/actions).
+
 - **Date & Time:** 2027-01-01 12:22:13 IST (`2027-01-01T06:52:13Z`)
 - **Branch:** `backend-tests` (branched from `backend`)
 - **Commit Tested:** `90210eccb634da4384f5f26e8b5c0d5273e59f65` (`90210ec`)

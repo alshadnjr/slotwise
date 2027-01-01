@@ -33,6 +33,7 @@ AuditEntry   { id, actorId, actorName, action, targetType, targetId, reason, cre
 POST /auth/register          {name, email, password}            -> 201 {user, token}
      400 VALIDATION (also for an address with +) | 403 EMAIL_DOMAIN_NOT_ALLOWED | 409 EMAIL_TAKEN
      With VERIFY_EMAIL=true the user starts with emailVerified: false and gets a 6-digit code by email.
+     If the code cannot be sent, the user starts with emailVerified: true.
 POST /auth/verify-email [auth]  {code}                          -> 200 {user}
      400 EMAIL_CODE_INVALID (wrong, older than 15 minutes, or five tries used)
 POST /auth/resend-code [auth]                                   -> 204 | 429 RATE_LIMITED (once a minute)

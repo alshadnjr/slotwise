@@ -80,7 +80,7 @@ export const groups: EdgeGroup[] = [
           'The slot is held for you for 10 minutes. Then it moves to the next person, and if nobody wants it, it is free for everyone.',
         why: 'During those 10 minutes nobody can grab it, so an offer is a real offer. And someone who never opens the app cannot block the line.',
         limit:
-          'An offer made at 3 AM also runs out after 10 minutes. Offers reach people by email only when the campus connects a mail server.',
+          'An offer made at 3 AM also runs out after 10 minutes. Offers also go out by email once the campus connects a mail service.',
         code: 'backend/src/modules/waitlist/offers.ts',
       },
       {
@@ -122,7 +122,7 @@ export const groups: EdgeGroup[] = [
           'Only campus addresses can sign up, name+1@ tricks are refused, and the campus can require a code sent to the address before the first booking.',
         why: 'Every limit counts per account, so an account has to mean one person.',
         limit:
-          'The email code is switched off in this demo, because the sample addresses have no mailboxes.',
+          'The code needs a connected mail service. If that service is down, we let new accounts in without a code, so that no real student is locked out.',
         code: 'backend/src/modules/auth/verification.ts',
       },
       {

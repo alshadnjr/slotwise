@@ -19,18 +19,20 @@ npm run dev               # http://localhost:4000/api/v1/health
 
 ## Environment variables
 
-| Name                     | Needed          | Meaning                                                                                    |
-| ------------------------ | --------------- | ------------------------------------------------------------------------------------------ |
-| `MONGODB_URI`            | yes             | Connection string, with the database name in it                                            |
-| `JWT_SECRET`             | yes             | At least 32 random characters                                                              |
-| `CRON_SECRET`            | yes             | At least 16 random characters, for `POST /internal/sweep`                                  |
-| `FRONTEND_ORIGINS`       | for the website | Allowed origins, comma separated. `http://localhost:5173` is always allowed                |
-| `ALLOWED_EMAIL_DOMAINS`  | no              | Who may register, comma separated. Default `campus.test`                                   |
-| `SMTP_URL`, `EMAIL_FROM` | no              | Turns on email for reminders, waitlist offers and admin cancellations                      |
-| `VERIFY_EMAIL`           | no              | `true`: a new account must enter a code from its mailbox before it books. Needs `SMTP_URL` |
-| `PORT`                   | no              | Default 4000. Render sets it                                                               |
-| `TRUST_PROXY_HOPS`       | no              | Proxies in front of the app, for rate limits per IP. Default 1                             |
-| `LOG_LEVEL`              | no              | Default `info`                                                                             |
+| Name                    | Needed          | Meaning                                                                                                                                             |
+| ----------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MONGODB_URI`           | yes             | Connection string, with the database name in it                                                                                                     |
+| `JWT_SECRET`            | yes             | At least 32 random characters                                                                                                                       |
+| `CRON_SECRET`           | yes             | At least 16 random characters, for `POST /internal/sweep`                                                                                           |
+| `FRONTEND_ORIGINS`      | for the website | Allowed origins, comma separated. `http://localhost:5173` is always allowed                                                                         |
+| `ALLOWED_EMAIL_DOMAINS` | no              | Who may register, comma separated. Default `campus.test`                                                                                            |
+| `BREVO_API_KEY`         | no              | Turns on email for codes, reminders, waitlist offers and admin cancellations                                                                        |
+| `SMTP_URL`              | no              | The same over SMTP, for hosts that allow it. Render's free plan does not                                                                            |
+| `EMAIL_FROM`            | with email      | `Slotwise <bookings@your-domain>`, a sender the mail service has verified                                                                           |
+| `VERIFY_EMAIL`          | no              | `true`: a new account must enter a code from its mailbox before it books. Needs email and a real domain in `ALLOWED_EMAIL_DOMAINS`, or it stays off |
+| `PORT`                  | no              | Default 4000. Render sets it                                                                                                                        |
+| `TRUST_PROXY_HOPS`      | no              | Proxies in front of the app, for rate limits per IP. Default 1                                                                                      |
+| `LOG_LEVEL`             | no              | Default `info`                                                                                                                                      |
 
 ## Scripts
 

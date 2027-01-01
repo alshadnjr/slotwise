@@ -1,4 +1,5 @@
 import type { ClientSession, Types } from 'mongoose';
+import { config } from '../../config.js';
 import { notFound } from '../../lib/errors.js';
 import { logger } from '../../lib/logger.js';
 import { mailEnabled, sendMail } from '../../lib/mailer.js';
@@ -50,7 +51,9 @@ export async function sendPendingEmails(send = sendMail): Promise<number> {
     try {
       const user = await User.findById(next.userId, 'email').lean();
       if (!user) continue;
-      await send({ to: user.email, subject: next.title, text: next.body });
+      const site = config.corsOrigins[0];
+      const text = next.link ? `${next.body}\n\nOpen Slotwise: ${site}${next.link}` : next.body;
+      await send({ to: user.email, subject: next.title, text });
       sent += 1;
     } catch (error) {
       logger.error({ err: error, notificationId: next.id as string }, 'could not send an email');

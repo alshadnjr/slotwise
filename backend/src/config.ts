@@ -26,8 +26,16 @@ const envSchema = z.object({
     .default('campus.test')
     .transform((value) => list(value.toLowerCase())),
   SMTP_URL: z.string().default(''),
+  BREVO_API_KEY: z.string().trim().default(''),
   VERIFY_EMAIL: z.enum(['true', 'false']).default('false'),
-  EMAIL_FROM: z.string().default('Slotwise <no-reply@campus.test>'),
+  // "Name <address>", or just the address.
+  EMAIL_FROM: z
+    .string()
+    .trim()
+    .default('')
+    .transform((value) => value || 'no-reply@campus.test')
+    .transform((value) => (value.includes('<') ? value : `Slotwise <${value}>`))
+    .pipe(z.string().regex(/^[^<>]+ <[^<>\s]+@[^<>\s]+>$/)),
   LOG_LEVEL: z.string().default('info'),
 });
 
@@ -38,9 +46,16 @@ if (!parsed.success) {
   throw new Error(`Missing or invalid environment variables: ${names.join(', ')}`);
 }
 const env = parsed.data;
-if (env.VERIFY_EMAIL === 'true' && !env.SMTP_URL) {
-  throw new Error('VERIFY_EMAIL needs SMTP_URL, or nobody could finish signing up');
-}
+
+/** Names such as campus.test are reserved for examples: no mailbox can ever exist there. */
+export const isSampleDomain = (domain: string) => /(^|\.)(test|example|invalid)$/.test(domain);
+
+// Asking for a code that cannot be delivered would lock out every new account, so then the check
+// stays off, and server.ts says why in the log.
+const realDomains = env.ALLOWED_EMAIL_DOMAINS.filter((domain) => !isSampleDomain(domain));
+const canMail = Boolean(env.BREVO_API_KEY || env.SMTP_URL);
+const wantsCode = env.VERIFY_EMAIL === 'true';
+const verifyEmail = wantsCode && canMail && realDomains.length > 0;
 
 export const config = {
   env: env.NODE_ENV,
@@ -54,10 +69,14 @@ export const config = {
     ...env.FRONTEND_ORIGINS.map((origin) => origin.replace(/\/$/, '')),
     'http://localhost:5173',
   ],
-  allowedEmailDomains: env.ALLOWED_EMAIL_DOMAINS,
+  // With the code on, only addresses that can receive it may sign up. The seeded demo logins stay.
+  allowedEmailDomains: verifyEmail ? realDomains : env.ALLOWED_EMAIL_DOMAINS,
+  brevoApiKey: env.BREVO_API_KEY,
   smtpUrl: env.SMTP_URL,
+  mailTimeoutMs: 8_000,
   emailFrom: env.EMAIL_FROM,
-  verifyEmail: env.VERIFY_EMAIL === 'true',
+  verifyEmail,
+  verifyEmailIgnored: wantsCode && !verifyEmail,
   logLevel: env.LOG_LEVEL,
   bodyLimit: '50kb',
   bcryptCost: 10,

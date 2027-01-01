@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Mail } from '../src/lib/mailer.js';
+import { sendWithBrevo, type Mail } from '../src/lib/mailer.js';
 import { User } from '../src/modules/auth/model.js';
 import { mailEmailCode, newEmailCode } from '../src/modules/auth/verification.js';
 import { at, client, codeOf, makeResource, makeUser, travelTo } from './helpers.js';
@@ -48,12 +48,38 @@ describe('email confirmation', () => {
     expect(stored?.emailCode?.triesLeft).toBe(5);
   });
 
-  it('mails the code, and a mail server that is down does not break the sign-up', async () => {
+  it('mails the code, and lets the account in when the mail service fails', async () => {
     const sent: Mail[] = [];
-    await mailEmailCode('a@campus.test', '012345', (mail) => Promise.resolve(void sent.push(mail)));
-    expect(sent).toMatchObject([{ to: 'a@campus.test' }]);
-    expect(sent[0]!.text).toContain('012345');
-    await mailEmailCode('a@campus.test', '012345', () => Promise.reject(new Error('down')));
+    const { code, user } = await pending();
+    await mailEmailCode(user.user, code, (mail) => Promise.resolve(void sent.push(mail)));
+    expect(sent).toMatchObject([{ to: user.user.email }]);
+    expect(sent[0]!.text).toContain(code);
+    expect((await User.findById(user.id))?.emailCode).not.toBeNull();
+    await mailEmailCode(user.user, code, () => Promise.reject(new Error('down')));
+    expect((await User.findById(user.id))?.emailCode).toBeNull();
+  });
+
+  it('sends through the Brevo API, and reports a refusal', async () => {
+    const calls: { url: string; body: unknown }[] = [];
+    const answer = (status: number) =>
+      ((url: string, init: RequestInit) => {
+        calls.push({ url, body: JSON.parse(init.body as string) });
+        return Promise.resolve(new Response('{}', { status }));
+      }) as typeof fetch;
+    const mail = { to: 'asha@college.edu', subject: 'Hi', text: '<b> & co' };
+    await sendWithBrevo(mail, answer(201));
+    expect(calls).toMatchObject([
+      {
+        url: 'https://api.brevo.com/v3/smtp/email',
+        body: {
+          sender: { name: 'Slotwise', email: 'no-reply@campus.test' },
+          to: [{ email: 'asha@college.edu' }],
+          textContent: '<b> & co',
+        },
+      },
+    ]);
+    expect(JSON.stringify(calls)).toContain('&lt;b&gt; &amp; co');
+    await expect(sendWithBrevo(mail, answer(401))).rejects.toThrow('401');
   });
 
   it('stores only a hash and never shows the code', async () => {

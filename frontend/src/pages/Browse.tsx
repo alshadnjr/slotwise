@@ -2,12 +2,12 @@ import { ArrowUpRight } from '@phosphor-icons/react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAvailabilities, useResources } from '../api/hooks';
+import { useFreeSlots, useResources } from '../api/hooks';
 import type { Resource } from '../api/schemas';
 import { Button, Empty, Pills, Problem, Skeleton, Title } from '../components/ui';
 import { iconFor, kinds } from '../lib/kinds';
 import { photoFor } from '../lib/photos';
-import { dateKey, time } from '../lib/time';
+import { time } from '../lib/time';
 import { duration, outExpo } from '../styles/motion';
 
 const filters = (Object.keys(kinds) as Resource['type'][]).map((k) => [k, kinds[k].label] as const);
@@ -28,10 +28,7 @@ export default function Browse() {
   const [kind, setKind] = useState<Resource['type']>('court');
   const resources = useResources();
   const list = (resources.data ?? []).filter((r) => r.type === kind && r.isActive);
-  const days = useAvailabilities(
-    list.map((r) => r.id),
-    dateKey(),
-  );
+  const days = useFreeSlots(list.map((r) => r.id));
   const waking = useSlow(resources.isPending);
   const first = !entered;
   if (resources.data) entered = true;
@@ -67,7 +64,7 @@ export default function Browse() {
             </li>
           ))}
         {list.map((r, i) => {
-          const free = days[i]?.data?.slots.filter((s) => s.status === 'free');
+          const { free, day } = days[i] ?? {};
           const Icon = iconFor(r);
           return (
             <motion.li
@@ -107,7 +104,7 @@ export default function Browse() {
                     <p className="mt-4 flex items-baseline justify-between gap-2 font-mono text-sm">
                       <span className="text-base font-medium">
                         {free.length > 0 && <i aria-hidden className="live-dot mr-2 text-pulse" />}
-                        {free.length} free today
+                        {free.length} free {day}
                       </span>
                       <span>{free[0] ? `next ${time(free[0].start)}` : 'try another day'}</span>
                     </p>

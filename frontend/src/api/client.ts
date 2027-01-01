@@ -59,6 +59,11 @@ export function messageFor(error: unknown): string {
     const name = (error.details as { rule?: string } | undefined)?.rule;
     return rule[name ?? ''] ?? error.message;
   }
+  if (error.code === 'EMAIL_DOMAIN_NOT_ALLOWED') {
+    const allowed = (error.details as { allowedDomains?: string[] } | undefined)?.allowedDomains;
+    if (allowed?.length)
+      return `Use your campus email. It ends in ${allowed.map((d) => `@${d}`).join(' or ')}.`;
+  }
   return friendly[error.code] ?? error.message;
 }
 
