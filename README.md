@@ -245,7 +245,7 @@ Disclosed as the rules require. We set the requirements and the design direction
 **Perfectionists**, Jain University
 
 - **Adhitya Sreenivas S**, Team Leader, backend: [@AdhityaSreenivas](https://github.com/AdhityaSreenivas)
-- **Alshadh S**, frontend: [@alshadnjr](https://github.com/alshadnjr)
+- **Alshadh S**, frontend,backend structure: [@alshadnjr](https://github.com/alshadnjr)
 
 Built for Dev Duel, Elan & nVision 2027, IIT Hyderabad.
 
